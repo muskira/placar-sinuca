@@ -6,10 +6,12 @@ Projeto simples desenvolvido com **HTML, CSS e JavaScript** para registrar parti
 
 * Cadastro do nome dos jogadores.
 * Registro de vitórias.
+* Botão **⭐ Vitória 7 x 0** (jogador começou o jogo e matou todas as bolas), com contador por jogador e destaque dourado no cartão, nas estatísticas e no histórico.
 * Atualização automática do placar.
 * Exibição de estatísticas:
 
   * Vitórias
+  * Vitórias de 7 x 0
   * Derrotas
   * Total de partidas
 * Histórico das partidas.

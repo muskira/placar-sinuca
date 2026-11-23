@@ -1,8 +1,10 @@
 let vitoriasJogador1 = 0;
 let vitoriasJogador2 = 0;
+let seteZeroJogador1 = 0;
+let seteZeroJogador2 = 0;
 let historico = [];
 
-function registrarVitoria(jogador) {
+function registrarVitoria(jogador, seteZero = false) {
 
     const nome1 = document.getElementById("nomeJogador1").value;
     const nome2 = document.getElementById("nomeJogador2").value;
@@ -13,38 +15,70 @@ function registrarVitoria(jogador) {
     const agora = new Date();
     const dataFormatada = agora.toLocaleDateString("pt-BR") + " " + agora.toLocaleTimeString("pt-BR");
 
+    let nomeVencedor, nomePerdedor, cardVencedor, cardPerdedor;
+
     if (jogador === 1) {
         vitoriasJogador1++;
+        if (seteZero) seteZeroJogador1++;
 
-        card1.classList.add("destaque");
-        card2.classList.remove("destaque");
-
-        historico.unshift({
-            texto: `🏆 ${nome1} venceu a partida contra ${nome2}`,
-            data: dataFormatada,
-            vencedor: nome1,
-            perdedor: nome2,
-            placarVencedorApos: vitoriasJogador1,
-            placarPerdedorApos: vitoriasJogador2
-        });
-
+        nomeVencedor = nome1;
+        nomePerdedor = nome2;
+        cardVencedor = card1;
+        cardPerdedor = card2;
     } else {
         vitoriasJogador2++;
+        if (seteZero) seteZeroJogador2++;
 
-        card2.classList.add("destaque");
-        card1.classList.remove("destaque");
-
-        historico.unshift({
-            texto: `🏆 ${nome2} venceu a partida contra ${nome1}`,
-            data: dataFormatada,
-            vencedor: nome2,
-            perdedor: nome1,
-            placarVencedorApos: vitoriasJogador2,
-            placarPerdedorApos: vitoriasJogador1
-        });
+        nomeVencedor = nome2;
+        nomePerdedor = nome1;
+        cardVencedor = card2;
+        cardPerdedor = card1;
     }
 
+    cardVencedor.classList.add("destaque");
+    cardPerdedor.classList.remove("destaque");
+
+    // O brilho dourado só aparece quando a última vitória foi um 7 x 0
+    cardVencedor.classList.toggle("destaque-sete-zero", seteZero);
+    cardPerdedor.classList.remove("destaque-sete-zero");
+
+    historico.unshift({
+        texto: seteZero
+            ? `⭐ ${nomeVencedor} venceu de 7 x 0 contra ${nomePerdedor} (começou e matou todas as bolas!)`
+            : `🏆 ${nomeVencedor} venceu a partida contra ${nomePerdedor}`,
+        data: dataFormatada,
+        vencedor: nomeVencedor,
+        perdedor: nomePerdedor,
+        seteZero: seteZero,
+        placarVencedorApos: jogador === 1 ? vitoriasJogador1 : vitoriasJogador2,
+        placarPerdedorApos: jogador === 1 ? vitoriasJogador2 : vitoriasJogador1
+    });
+
     atualizarTela();
+}
+
+function montarEstatistica(elementoId, nome, vitorias, derrotas, seteZero) {
+    const elemento = document.getElementById(elementoId);
+    elemento.textContent = `🎱 ${nome}: ${vitorias} vitórias | ${derrotas} derrotas`;
+
+    if (seteZero > 0) {
+        const selo = document.createElement("span");
+        selo.className = "stat-sete-zero";
+        selo.textContent = `⭐ ${seteZero} vitória${seteZero > 1 ? "s" : ""} de 7 x 0`;
+        elemento.appendChild(selo);
+    }
+}
+
+function atualizarContadorSeteZero(elementoId, quantidade) {
+    const elemento = document.getElementById(elementoId);
+
+    if (quantidade > 0) {
+        elemento.textContent = `⭐ ${quantidade} x 7 x 0`;
+        elemento.classList.add("ativo");
+    } else {
+        elemento.textContent = "";
+        elemento.classList.remove("ativo");
+    }
 }
 
 function atualizarTela() {
@@ -58,11 +92,11 @@ function atualizarTela() {
     const derrotasJogador1 = vitoriasJogador2;
     const derrotasJogador2 = vitoriasJogador1;
 
-    document.getElementById("estatisticasJogador1").innerHTML =
-        `🎱 ${nome1}: ${vitoriasJogador1} vitórias | ${derrotasJogador1} derrotas`;
+    montarEstatistica("estatisticasJogador1", nome1, vitoriasJogador1, derrotasJogador1, seteZeroJogador1);
+    montarEstatistica("estatisticasJogador2", nome2, vitoriasJogador2, derrotasJogador2, seteZeroJogador2);
 
-    document.getElementById("estatisticasJogador2").innerHTML =
-        `🎱 ${nome2}: ${vitoriasJogador2} vitórias | ${derrotasJogador2} derrotas`;
+    atualizarContadorSeteZero("seteZero1", seteZeroJogador1);
+    atualizarContadorSeteZero("seteZero2", seteZeroJogador2);
 
     document.getElementById("totalPartidas").innerHTML =
         `📌 Total de partidas: ${vitoriasJogador1 + vitoriasJogador2}`;
@@ -73,6 +107,9 @@ function atualizarTela() {
     historico.forEach(partida => {
         const item = document.createElement("li");
         item.textContent = `${partida.texto} — ${partida.data}`;
+        if (partida.seteZero) {
+            item.classList.add("sete-zero");
+        }
         lista.appendChild(item);
     });
 }
@@ -92,8 +129,8 @@ function gerarConteudoExportacao() {
     linhas.push(`Exportado em: ${dataExportacao}`);
     linhas.push("");
     linhas.push("PLACAR GERAL");
-    linhas.push(`${nome1}: ${vitoriasJogador1} vitórias | ${derrotasJogador1} derrotas`);
-    linhas.push(`${nome2}: ${vitoriasJogador2} vitórias | ${derrotasJogador2} derrotas`);
+    linhas.push(`${nome1}: ${vitoriasJogador1} vitórias (${seteZeroJogador1} de 7 x 0) | ${derrotasJogador1} derrotas`);
+    linhas.push(`${nome2}: ${vitoriasJogador2} vitórias (${seteZeroJogador2} de 7 x 0) | ${derrotasJogador2} derrotas`);
     linhas.push(`Total de partidas: ${vitoriasJogador1 + vitoriasJogador2}`);
     linhas.push("");
     linhas.push("HISTÓRICO DAS PARTIDAS");
@@ -105,7 +142,7 @@ function gerarConteudoExportacao() {
         const historicoCronologico = [...historico].reverse();
         historicoCronologico.forEach((partida, indice) => {
             linhas.push(
-                `${indice + 1}. [${partida.data}] Vencedor: ${partida.vencedor} | Perdedor: ${partida.perdedor} | Placar após a partida: ${partida.vencedor} ${partida.placarVencedorApos} x ${partida.placarPerdedorApos} ${partida.perdedor}`
+                `${indice + 1}. [${partida.data}] Vencedor: ${partida.vencedor} | Perdedor: ${partida.perdedor} | Placar após a partida: ${partida.vencedor} ${partida.placarVencedorApos} x ${partida.placarPerdedorApos} ${partida.perdedor}${partida.seteZero ? " | ⭐ VITÓRIA DE 7 x 0" : ""}`
             );
         });
     }
@@ -172,17 +209,17 @@ function exportarPlacarExcel() {
         ["PLACAR DE SINUCA"],
         [`Exportado em: ${dataExportacao}`],
         [],
-        ["Jogador", "Vitórias", "Derrotas"],
-        [nome1, vitoriasJogador1, derrotasJogador1],
-        [nome2, vitoriasJogador2, derrotasJogador2],
+        ["Jogador", "Vitórias", "Vitórias de 7 x 0", "Derrotas"],
+        [nome1, vitoriasJogador1, seteZeroJogador1, derrotasJogador1],
+        [nome2, vitoriasJogador2, seteZeroJogador2, derrotasJogador2],
         [],
         ["Total de partidas", vitoriasJogador1 + vitoriasJogador2]
     ];
     const planilhaPlacar = XLSX.utils.aoa_to_sheet(dadosPlacar);
-    planilhaPlacar["!cols"] = [{ wch: 20 }, { wch: 12 }, { wch: 12 }];
+    planilhaPlacar["!cols"] = [{ wch: 20 }, { wch: 12 }, { wch: 18 }, { wch: 12 }];
 
     // Planilha 2: Histórico das Partidas (ordem cronológica)
-    const cabecalhoHistorico = ["#", "Data", "Vencedor", "Perdedor", "Placar Após a Partida"];
+    const cabecalhoHistorico = ["#", "Data", "Vencedor", "Perdedor", "Placar Após a Partida", "Tipo"];
     const linhasHistorico = [];
 
     if (historico.length === 0) {
@@ -195,13 +232,14 @@ function exportarPlacarExcel() {
                 partida.data,
                 partida.vencedor,
                 partida.perdedor,
-                `${partida.vencedor} ${partida.placarVencedorApos} x ${partida.placarPerdedorApos} ${partida.perdedor}`
+                `${partida.vencedor} ${partida.placarVencedorApos} x ${partida.placarPerdedorApos} ${partida.perdedor}`,
+                partida.seteZero ? "⭐ Vitória de 7 x 0" : "Normal"
             ]);
         });
     }
 
     const planilhaHistorico = XLSX.utils.aoa_to_sheet([cabecalhoHistorico, ...linhasHistorico]);
-    planilhaHistorico["!cols"] = [{ wch: 5 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 35 }];
+    planilhaHistorico["!cols"] = [{ wch: 5 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 35 }, { wch: 20 }];
 
     const livro = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(livro, planilhaPlacar, "Placar Geral");
@@ -215,10 +253,12 @@ function resetarPlacar() {
 
     vitoriasJogador1 = 0;
     vitoriasJogador2 = 0;
+    seteZeroJogador1 = 0;
+    seteZeroJogador2 = 0;
     historico = [];
 
-    document.getElementById("cardJogador1").classList.remove("destaque");
-    document.getElementById("cardJogador2").classList.remove("destaque");
+    document.getElementById("cardJogador1").classList.remove("destaque", "destaque-sete-zero");
+    document.getElementById("cardJogador2").classList.remove("destaque", "destaque-sete-zero");
 
     atualizarTela();
 }

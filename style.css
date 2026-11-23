@@ -87,6 +87,48 @@ button:hover {
     background: #16a34a;
 }
 
+.botoes-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.botoes-card button {
+    margin-top: 0;
+}
+
+.btn-sete-zero {
+    background: #f59e0b;
+    color: #1f2937;
+    font-weight: bold;
+}
+
+.btn-sete-zero:hover {
+    background: #d97706;
+}
+
+.contador-sete-zero {
+    min-height: 28px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #fde68a;
+}
+
+.contador-sete-zero.ativo {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #1f2937;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+}
+
+.card.destaque-sete-zero {
+    border-color: #f59e0b;
+    box-shadow: 0 0 20px #f59e0b;
+}
+
 .estatisticas,
 .historico {
     background: #15803d;
@@ -110,6 +152,24 @@ button:hover {
     margin-bottom: 10px;
     background: #166534;
     border-radius: 10px;
+}
+
+.historico li.sete-zero {
+    background: linear-gradient(90deg, #92400e, #166534);
+    border-left: 5px solid #f59e0b;
+    font-weight: bold;
+    color: #fef3c7;
+}
+
+.estatisticas .stat-sete-zero {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #1f2937;
+    font-size: 15px;
+    font-weight: bold;
 }
 
 .acoes {
