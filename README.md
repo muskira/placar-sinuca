@@ -16,6 +16,7 @@ Projeto simples desenvolvido com **HTML, CSS e JavaScript** para registrar parti
   * Total de partidas
 * Histórico das partidas.
 * Destaque visual para o último vencedor.
+* Botão **💥 (adversário) fez a bola 8 + bolão**: dá a vitória ao jogador quando o adversário encaçapa a bola 8 junto com a bola branca. O nome do adversário aparece no botão e a partida é identificada no histórico e nas exportações.
 * Botão para reiniciar o placar.
 
 ## Estrutura do Projeto

@@ -9,81 +9,91 @@
 </head>
 <body>
 
-    <div class="container">
-        <h1>🎱 Placar Contínuo de Sinuca</h1>
+<div class="container">
+    <h1>🎱 Placar Contínuo de Sinuca</h1>
 
-        <div class="jogadores">
-            <div class="card" id="cardJogador1">
-                <input type="text" id="nomeJogador1" value="Jogador 1">
+    <div class="jogadores">
+        <div class="card" id="cardJogador1">
+            <input type="text" id="nomeJogador1" value="Jogador 1" oninput="atualizarTela()">
 
-                <h2 id="placar1">0</h2>
+            <h2 id="placar1">0</h2>
 
-                <p>Vitórias</p>
+            <p>Vitórias</p>
 
-                <p class="contador-sete-zero" id="seteZero1"></p>
+            <p class="contador-sete-zero" id="seteZero1"></p>
 
-                <div class="botoes-card">
-                    <button onclick="registrarVitoria(1)">
-                        Vitória Jogador 1
-                    </button>
+            <div class="botoes-card">
+                <button onclick="registrarVitoria(1)">
+                    Vitória Jogador 1
+                </button>
 
-                    <button class="btn-sete-zero" onclick="registrarVitoria(1, true)"
-                            title="Começou o jogo e matou todas as bolas">
-                        ⭐ Vitória 7 x 0
-                    </button>
-                </div>
-            </div>
+                <button class="btn-sete-zero" onclick="registrarVitoria(1, 'seteZero')"
+                        title="Começou o jogo e matou todas as bolas">
+                    ⭐ Vitória 7 x 0
+                </button>
 
-            <div class="card" id="cardJogador2">
-                <input type="text" id="nomeJogador2" value="Jogador 2">
-
-                <h2 id="placar2">0</h2>
-
-                <p>Vitórias</p>
-
-                <p class="contador-sete-zero" id="seteZero2"></p>
-
-                <div class="botoes-card">
-                    <button onclick="registrarVitoria(2)">
-                        Vitória Jogador 2
-                    </button>
-
-                    <button class="btn-sete-zero" onclick="registrarVitoria(2, true)"
-                            title="Começou o jogo e matou todas as bolas">
-                        ⭐ Vitória 7 x 0
-                    </button>
-                </div>
+                <button class="btn-bola8" onclick="registrarVitoria(1, 'bola8')"
+                        title="O adversário encaçapou a bola 8 junto com a bola branca (bolão)">
+                    💥 <span id="rotuloBola8Jogador1">Jogador 2</span> fez a bola 8 + bolão
+                </button>
             </div>
         </div>
 
-        <div class="estatisticas">
-            <h2>📊 Estatísticas</h2>
+        <div class="card" id="cardJogador2">
+            <input type="text" id="nomeJogador2" value="Jogador 2" oninput="atualizarTela()">
 
-            <p id="estatisticasJogador1"></p>
-            <p id="estatisticasJogador2"></p>
-            <p id="totalPartidas"></p>
-        </div>
+            <h2 id="placar2">0</h2>
 
-        <div class="historico">
-            <h2>📜 Histórico das Partidas</h2>
-            <ul id="listaHistorico"></ul>
-        </div>
+            <p>Vitórias</p>
 
-        <div class="acoes">
-            <button class="exportar" onclick="exportarPlacar()">
-                💾 Exportar Placar (.txt)
-            </button>
+            <p class="contador-sete-zero" id="seteZero2"></p>
 
-            <button class="exportar-excel" onclick="exportarPlacarExcel()">
-                📊 Exportar Placar (.xlsx)
-            </button>
+            <div class="botoes-card">
+                <button onclick="registrarVitoria(2)">
+                    Vitória Jogador 2
+                </button>
 
-            <button class="reset" onclick="resetarPlacar()">
-                Resetar Campeonato
-            </button>
+                <button class="btn-sete-zero" onclick="registrarVitoria(2, 'seteZero')"
+                        title="Começou o jogo e matou todas as bolas">
+                    ⭐ Vitória 7 x 0
+                </button>
+
+                <button class="btn-bola8" onclick="registrarVitoria(2, 'bola8')"
+                        title="O adversário encaçapou a bola 8 junto com a bola branca (bolão)">
+                    💥 <span id="rotuloBola8Jogador2">Jogador 1</span> fez a bola 8 + bolão
+                </button>
+            </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="estatisticas">
+        <h2>📊 Estatísticas</h2>
+
+        <p id="estatisticasJogador1"></p>
+        <p id="estatisticasJogador2"></p>
+        <p id="totalPartidas"></p>
+    </div>
+
+    <div class="historico">
+        <h2>📜 Histórico das Partidas</h2>
+        <ul id="listaHistorico"></ul>
+    </div>
+
+    <div class="acoes">
+        <button class="exportar" onclick="exportarPlacar()">
+            💾 Exportar Placar (.txt)
+        </button>
+
+        <button class="exportar-excel" onclick="exportarPlacarExcel()">
+            📊 Exportar Placar (.xlsx)
+        </button>
+
+        <button class="reset" onclick="resetarPlacar()">
+            Resetar Campeonato
+        </button>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

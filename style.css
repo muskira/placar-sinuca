@@ -108,6 +108,14 @@ button:hover {
     background: #d97706;
 }
 
+.btn-bola8 {
+    background: #dc2626;
+}
+
+.btn-bola8:hover {
+    background: #b91c1c;
+}
+
 .contador-sete-zero {
     min-height: 28px;
     margin-bottom: 5px;
@@ -159,6 +167,11 @@ button:hover {
     border-left: 5px solid #f59e0b;
     font-weight: bold;
     color: #fef3c7;
+}
+
+.historico li.bola8 {
+    background: linear-gradient(90deg, #7f1d1d, #166534);
+    border-left: 5px solid #ef4444;
 }
 
 .estatisticas .stat-sete-zero {
