@@ -14,7 +14,7 @@
 
     <div class="jogadores">
         <div class="card" id="cardJogador1">
-            <input type="text" id="nomeJogador1" value="Jogador 1" oninput="atualizarTela()">
+            <input type="text" id="nomeJogador1" value="Jogador 1">
 
             <h2 id="placar1">0</h2>
 
@@ -22,25 +22,27 @@
 
             <p class="contador-sete-zero" id="seteZero1"></p>
 
+            <p class="contador-bola-oito" id="bolaOito1"></p>
+
             <div class="botoes-card">
                 <button onclick="registrarVitoria(1)">
                     Vitória Jogador 1
                 </button>
 
-                <button class="btn-sete-zero" onclick="registrarVitoria(1, 'seteZero')"
+                <button class="btn-sete-zero" onclick="registrarVitoria(1, true)"
                         title="Começou o jogo e matou todas as bolas">
                     ⭐ Vitória 7 x 0
                 </button>
 
-                <button class="btn-bola8" onclick="registrarVitoria(1, 'bola8')"
-                        title="O adversário encaçapou a bola 8 junto com a bola branca (bolão)">
-                    💥 <span id="rotuloBola8Jogador1">Jogador 2</span> fez a bola 8 + bolão
+                <button class="btn-bola-oito" onclick="registrarBolaOito(1)"
+                        title="Matou a bola 8 antes da hora (o adversário vence a partida)">
+                    💀 Fez a bola 8
                 </button>
             </div>
         </div>
 
         <div class="card" id="cardJogador2">
-            <input type="text" id="nomeJogador2" value="Jogador 2" oninput="atualizarTela()">
+            <input type="text" id="nomeJogador2" value="Jogador 2">
 
             <h2 id="placar2">0</h2>
 
@@ -48,19 +50,21 @@
 
             <p class="contador-sete-zero" id="seteZero2"></p>
 
+            <p class="contador-bola-oito" id="bolaOito2"></p>
+
             <div class="botoes-card">
                 <button onclick="registrarVitoria(2)">
                     Vitória Jogador 2
                 </button>
 
-                <button class="btn-sete-zero" onclick="registrarVitoria(2, 'seteZero')"
+                <button class="btn-sete-zero" onclick="registrarVitoria(2, true)"
                         title="Começou o jogo e matou todas as bolas">
                     ⭐ Vitória 7 x 0
                 </button>
 
-                <button class="btn-bola8" onclick="registrarVitoria(2, 'bola8')"
-                        title="O adversário encaçapou a bola 8 junto com a bola branca (bolão)">
-                    💥 <span id="rotuloBola8Jogador2">Jogador 1</span> fez a bola 8 + bolão
+                <button class="btn-bola-oito" onclick="registrarBolaOito(2)"
+                        title="Matou a bola 8 antes da hora (o adversário vence a partida)">
+                    💀 Fez a bola 8
                 </button>
             </div>
         </div>

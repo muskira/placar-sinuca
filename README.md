@@ -7,16 +7,17 @@ Projeto simples desenvolvido com **HTML, CSS e JavaScript** para registrar parti
 * Cadastro do nome dos jogadores.
 * Registro de vitórias.
 * Botão **⭐ Vitória 7 x 0** (jogador começou o jogo e matou todas as bolas), com contador por jogador e destaque dourado no cartão, nas estatísticas e no histórico.
+* Botão **💀 Fez a bola 8** (preto): registra que o jogador matou a bola 8 antes da hora, dando a vitória ao adversário, com contador por jogador e destaque no cartão, nas estatísticas e no histórico.
 * Atualização automática do placar.
 * Exibição de estatísticas:
 
-  * Vitórias
-  * Vitórias de 7 x 0
-  * Derrotas
-  * Total de partidas
+    * Vitórias
+    * Vitórias de 7 x 0
+    * Vezes que fez a bola 8
+    * Derrotas
+    * Total de partidas
 * Histórico das partidas.
 * Destaque visual para o último vencedor.
-* Botão **💥 (adversário) fez a bola 8 + bolão**: dá a vitória ao jogador quando o adversário encaçapa a bola 8 junto com a bola branca. O nome do adversário aparece no botão e a partida é identificada no histórico e nas exportações.
 * Botão para reiniciar o placar.
 
 ## Estrutura do Projeto
@@ -64,23 +65,23 @@ Principais funções:
 
 * `registrarVitoria(jogador)`
 
-  * Incrementa a vitória do jogador selecionado.
-  * Atualiza o histórico.
-  * Destaca o vencedor.
-  * Atualiza a tela.
+    * Incrementa a vitória do jogador selecionado.
+    * Atualiza o histórico.
+    * Destaca o vencedor.
+    * Atualiza a tela.
 
 * `atualizarTela()`
 
-  * Atualiza o placar.
-  * Calcula vitórias e derrotas.
-  * Exibe o total de partidas.
-  * Atualiza o histórico.
+    * Atualiza o placar.
+    * Calcula vitórias e derrotas.
+    * Exibe o total de partidas.
+    * Atualiza o histórico.
 
 * `resetarPlacar()`
 
-  * Zera todas as estatísticas.
-  * Limpa o histórico.
-  * Remove o destaque dos jogadores.
+    * Zera todas as estatísticas.
+    * Limpa o histórico.
+    * Remove o destaque dos jogadores.
 
 ## Como executar
 
