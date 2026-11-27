@@ -7,15 +7,15 @@ Projeto simples desenvolvido com **HTML, CSS e JavaScript** para registrar parti
 * Cadastro do nome dos jogadores.
 * Registro de vitórias.
 * Botão **⭐ Vitória 7 x 0** (jogador começou o jogo e matou todas as bolas), com contador por jogador e destaque dourado no cartão, nas estatísticas e no histórico.
-* Botão **💀 Fez a bola 8** (preto): registra que o jogador matou a bola 8 antes da hora, dando a vitória ao adversário, com contador por jogador e destaque no cartão, nas estatísticas e no histórico.
-* Botão vermelho **🎱 Fez a bola 8 + o bolão**: o jogador matou a bola 8 e a bola branca (bolão) antes do fim do jogo e perde a partida, com contador por jogador e destaque vermelho.
+* Botão **💀 Fez a bola 8 antes do fim da partida** (preto): registra que o adversário matou a bola 8 antes da hora, dando a vitória ao jogador do cartão, com contador por jogador e destaque no cartão, nas estatísticas e no histórico.
+* Botão vermelho **🎱 Fez a bola 8 + bolão**: o adversário matou a bola 8 e a bola branca (bolão) antes do fim da partida, dando a vitória ao jogador do cartão, com contador por jogador e destaque vermelho.
 * Atualização automática do placar.
 * Exibição de estatísticas:
 
     * Vitórias
     * Vitórias de 7 x 0
     * Vezes que fez a bola 8 + bolão e perdeu
-    * Vezes que fez a bola 8 e perdeu
+    * Vezes que fez a bola 8 antes do fim da partida e perdeu
     * Derrotas
     * Total de partidas
 * Histórico das partidas.
