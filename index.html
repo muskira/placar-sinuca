@@ -22,7 +22,10 @@
 
             <p class="contador-sete-zero" id="seteZero1"></p>
 
-            <p class="contador-bola-oito" id="bolaOito1"></p>
+            <div class="contadores-bola-oito">
+                <p class="contador-bola-oito-bolao" id="bolaOitoBolao1"></p>
+                <p class="contador-bola-oito" id="bolaOito1"></p>
+            </div>
 
             <div class="botoes-card">
                 <button onclick="registrarVitoria(1)">
@@ -32,6 +35,11 @@
                 <button class="btn-sete-zero" onclick="registrarVitoria(1, true)"
                         title="Começou o jogo e matou todas as bolas">
                     ⭐ Vitória 7 x 0
+                </button>
+
+                <button class="btn-bola-oito-bolao" onclick="registrarBolaOitoBolao(1)"
+                        title="Matou a bola 8 e a branca (bolão) antes do fim do jogo (o adversário vence a partida)">
+                    🎱 Fez a bola 8 + o bolão
                 </button>
 
                 <button class="btn-bola-oito" onclick="registrarBolaOito(1)"
@@ -50,7 +58,10 @@
 
             <p class="contador-sete-zero" id="seteZero2"></p>
 
-            <p class="contador-bola-oito" id="bolaOito2"></p>
+            <div class="contadores-bola-oito">
+                <p class="contador-bola-oito-bolao" id="bolaOitoBolao2"></p>
+                <p class="contador-bola-oito" id="bolaOito2"></p>
+            </div>
 
             <div class="botoes-card">
                 <button onclick="registrarVitoria(2)">
@@ -60,6 +71,11 @@
                 <button class="btn-sete-zero" onclick="registrarVitoria(2, true)"
                         title="Começou o jogo e matou todas as bolas">
                     ⭐ Vitória 7 x 0
+                </button>
+
+                <button class="btn-bola-oito-bolao" onclick="registrarBolaOitoBolao(2)"
+                        title="Matou a bola 8 e a branca (bolão) antes do fim do jogo (o adversário vence a partida)">
+                    🎱 Fez a bola 8 + o bolão
                 </button>
 
                 <button class="btn-bola-oito" onclick="registrarBolaOito(2)"
