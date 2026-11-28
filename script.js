@@ -60,11 +60,11 @@ function registrarVitoria(jogador, seteZero = false, bolaOito = false, bolaOitoB
     cardVencedor.classList.toggle("destaque-sete-zero", seteZero);
     cardPerdedor.classList.remove("destaque-sete-zero");
 
-    // O brilho vermelho aparece no cartão de quem fez a bola 8 + o bolão na última partida
+    // O brilho preto aparece no cartão de quem fez a bola 8 + o bolão na última partida
     cardVencedor.classList.remove("destaque-bola-oito-bolao");
     cardPerdedor.classList.toggle("destaque-bola-oito-bolao", bolaOitoBolao);
 
-    // O brilho preto aparece no cartão de quem fez a bola 8 na última partida
+    // O brilho vermelho aparece no cartão de quem fez a bola 8 na última partida
     cardVencedor.classList.remove("destaque-bola-oito");
     cardPerdedor.classList.toggle("destaque-bola-oito", bolaOito);
 
@@ -100,17 +100,17 @@ function montarEstatistica(elementoId, nome, vitorias, derrotas, seteZero, bolaO
         elemento.appendChild(selo);
     }
 
-    if (bolaOitoBolao > 0) {
-        const selo = document.createElement("span");
-        selo.className = "stat-bola-oito-bolao";
-        selo.textContent = `🎱 ${bolaOitoBolao} vez${bolaOitoBolao > 1 ? "es" : ""} fez a bola 8 + bolão`;
-        elemento.appendChild(selo);
-    }
-
     if (bolaOito > 0) {
         const selo = document.createElement("span");
         selo.className = "stat-bola-oito";
         selo.textContent = `💀 ${bolaOito} vez${bolaOito > 1 ? "es" : ""} fez a bola 8 antes do fim`;
+        elemento.appendChild(selo);
+    }
+
+    if (bolaOitoBolao > 0) {
+        const selo = document.createElement("span");
+        selo.className = "stat-bola-oito-bolao";
+        selo.textContent = `🎱 ${bolaOitoBolao} vez${bolaOitoBolao > 1 ? "es" : ""} fez a bola 8 + bolão`;
         elemento.appendChild(selo);
     }
 }
@@ -168,10 +168,10 @@ function atualizarTela() {
     atualizarContadorSeteZero("seteZero1", seteZeroJogador1);
     atualizarContadorSeteZero("seteZero2", seteZeroJogador2);
 
-    atualizarContadorBolaOitoBolao("bolaOitoBolao1", bolaOitoBolaoJogador1);
-    atualizarContadorBolaOitoBolao("bolaOitoBolao2", bolaOitoBolaoJogador2);
     atualizarContadorBolaOito("bolaOito1", bolaOitoJogador1);
     atualizarContadorBolaOito("bolaOito2", bolaOitoJogador2);
+    atualizarContadorBolaOitoBolao("bolaOitoBolao1", bolaOitoBolaoJogador1);
+    atualizarContadorBolaOitoBolao("bolaOitoBolao2", bolaOitoBolaoJogador2);
 
     document.getElementById("totalPartidas").innerHTML =
         `📌 Total de partidas: ${vitoriasJogador1 + vitoriasJogador2}`;
