@@ -8,6 +8,86 @@ let bolaOitoBolaoJogador1 = 0;
 let bolaOitoBolaoJogador2 = 0;
 let historico = [];
 
+// ================= SONS DOS BOTÕES =================
+// Os sons são gerados pelo próprio navegador (Web Audio API): não precisa de arquivos de áudio.
+let contextoAudio = null;
+
+function obterContextoAudio() {
+    try {
+        if (!contextoAudio) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            contextoAudio = new AudioCtx();
+        }
+        if (contextoAudio.state === "suspended") {
+            contextoAudio.resume();
+        }
+        return contextoAudio;
+    } catch (erro) {
+        return null;
+    }
+}
+
+// Toca uma nota: frequência inicial, frequência final (opcional), início (s), duração (s), tipo de onda e volume.
+function tocarNota(ctx, freq, inicio, duracao, tipo = "sine", volume = 0.25, freqFinal = null) {
+    const osc = ctx.createOscillator();
+    const ganho = ctx.createGain();
+    const t0 = ctx.currentTime + inicio;
+
+    osc.type = tipo;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (freqFinal) {
+        osc.frequency.exponentialRampToValueAtTime(freqFinal, t0 + duracao);
+    }
+
+    ganho.gain.setValueAtTime(0.0001, t0);
+    ganho.gain.exponentialRampToValueAtTime(volume, t0 + 0.02);
+    ganho.gain.exponentialRampToValueAtTime(0.0001, t0 + duracao);
+
+    osc.connect(ganho);
+    ganho.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duracao + 0.05);
+}
+
+function tocarSom(tipo) {
+    const ctx = obterContextoAudio();
+    if (!ctx) return;
+
+    switch (tipo) {
+        case "vitoria": // verde: "ding-ding" alegre
+            tocarNota(ctx, 659.25, 0, 0.18, "triangle", 0.3);
+            tocarNota(ctx, 880.00, 0.12, 0.35, "triangle", 0.3);
+            break;
+
+        case "seteZero": // amarelo: fanfarra subindo
+            [523.25, 659.25, 783.99, 1046.50].forEach((nota, i) => {
+                tocarNota(ctx, nota, i * 0.11, 0.25, "square", 0.15);
+            });
+            tocarNota(ctx, 1046.50, 0.5, 0.6, "square", 0.15);
+            tocarNota(ctx, 1318.51, 0.5, 0.6, "triangle", 0.2);
+            break;
+
+        case "bolaOito": // vermelho: trombone triste "uó-uó-uó-uóóó"
+            tocarNota(ctx, 233.08, 0, 0.35, "sawtooth", 0.18);
+            tocarNota(ctx, 220.00, 0.38, 0.35, "sawtooth", 0.18);
+            tocarNota(ctx, 207.65, 0.76, 0.35, "sawtooth", 0.18);
+            tocarNota(ctx, 196.00, 1.14, 0.9, "sawtooth", 0.18, 160);
+            break;
+
+        case "bolaOitoBolao": // preto: batida grave dramática
+            tocarNota(ctx, 160, 0, 0.7, "sine", 0.6, 35);
+            tocarNota(ctx, 110, 0, 0.9, "sawtooth", 0.12, 45);
+            tocarNota(ctx, 82.41, 0.35, 1.0, "sawtooth", 0.12, 55);
+            break;
+
+        case "reset": // reiniciar: som descendente rápido
+            tocarNota(ctx, 600, 0, 0.3, "triangle", 0.25, 150);
+            break;
+    }
+}
+// ===================================================
+
 // O adversário fez a bola 8 antes do fim da partida: o jogador do cartão vence.
 function registrarBolaOito(jogadorVencedor) {
     registrarVitoria(jogadorVencedor, false, true);
@@ -85,6 +165,8 @@ function registrarVitoria(jogador, seteZero = false, bolaOito = false, bolaOitoB
         placarVencedorApos: jogador === 1 ? vitoriasJogador1 : vitoriasJogador2,
         placarPerdedorApos: jogador === 1 ? vitoriasJogador2 : vitoriasJogador1
     });
+
+    tocarSom(bolaOitoBolao ? "bolaOitoBolao" : bolaOito ? "bolaOito" : seteZero ? "seteZero" : "vitoria");
 
     atualizarTela();
 }
@@ -331,6 +413,8 @@ function exportarPlacarExcel() {
 }
 
 function resetarPlacar() {
+
+    tocarSom("reset");
 
     vitoriasJogador1 = 0;
     vitoriasJogador2 = 0;
