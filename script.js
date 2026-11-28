@@ -50,6 +50,10 @@ function tocarNota(ctx, freq, inicio, duracao, tipo = "sine", volume = 0.25, fre
     osc.stop(t0 + duracao + 0.05);
 }
 
+// Áudio do botão preto (arquivo se-fudeu.mp3, na mesma pasta do index.html).
+const audioSeFudeu = new Audio("se-fudeu.mp3");
+audioSeFudeu.preload = "auto";
+
 function tocarSom(tipo) {
     const ctx = obterContextoAudio();
     if (!ctx) return;
@@ -75,10 +79,9 @@ function tocarSom(tipo) {
             tocarNota(ctx, 196.00, 1.14, 0.9, "sawtooth", 0.18, 160);
             break;
 
-        case "bolaOitoBolao": // preto: batida grave dramática
-            tocarNota(ctx, 160, 0, 0.7, "sine", 0.6, 35);
-            tocarNota(ctx, 110, 0, 0.9, "sawtooth", 0.12, 45);
-            tocarNota(ctx, 82.41, 0.35, 1.0, "sawtooth", 0.12, 55);
+        case "bolaOitoBolao": // preto: toca o mp3 "se-fudeu"
+            audioSeFudeu.currentTime = 0;
+            audioSeFudeu.play().catch(() => {});
             break;
 
         case "reset": // reiniciar: som descendente rápido
