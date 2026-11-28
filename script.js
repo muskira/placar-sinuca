@@ -70,9 +70,9 @@ function registrarVitoria(jogador, seteZero = false, bolaOito = false, bolaOitoB
 
     historico.unshift({
         texto: bolaOitoBolao
-            ? `🎱 ${nomePerdedor} fez a bola 8 + o bolão e perdeu a partida para ${nomeVencedor}`
+            ? `💀 ${nomePerdedor} fez a bola 8 + o bolão e perdeu a partida para ${nomeVencedor}`
             : bolaOito
-                ? `💀 ${nomePerdedor} fez a bola 8 antes do fim da partida e perdeu para ${nomeVencedor}`
+                ? `🎱 ${nomePerdedor} fez a bola 8 antes do fim da partida e perdeu para ${nomeVencedor}`
                 : seteZero
                     ? `⭐ ${nomeVencedor} venceu de 7 x 0 contra ${nomePerdedor} (começou e matou todas as bolas!)`
                     : `🏆 ${nomeVencedor} venceu a partida contra ${nomePerdedor}`,
@@ -103,14 +103,14 @@ function montarEstatistica(elementoId, nome, vitorias, derrotas, seteZero, bolaO
     if (bolaOito > 0) {
         const selo = document.createElement("span");
         selo.className = "stat-bola-oito";
-        selo.textContent = `💀 ${bolaOito} vez${bolaOito > 1 ? "es" : ""} fez a bola 8 antes do fim`;
+        selo.textContent = `🎱 ${bolaOito} vez${bolaOito > 1 ? "es" : ""} fez a bola 8 antes do fim`;
         elemento.appendChild(selo);
     }
 
     if (bolaOitoBolao > 0) {
         const selo = document.createElement("span");
         selo.className = "stat-bola-oito-bolao";
-        selo.textContent = `🎱 ${bolaOitoBolao} vez${bolaOitoBolao > 1 ? "es" : ""} fez a bola 8 + bolão`;
+        selo.textContent = `💀 ${bolaOitoBolao} vez${bolaOitoBolao > 1 ? "es" : ""} fez a bola 8 + bolão`;
         elemento.appendChild(selo);
     }
 }
@@ -131,7 +131,7 @@ function atualizarContadorBolaOitoBolao(elementoId, quantidade) {
     const elemento = document.getElementById(elementoId);
 
     if (quantidade > 0) {
-        elemento.textContent = `🎱 ${quantidade} x bola 8 + bolão`;
+        elemento.textContent = `💀 ${quantidade} x bola 8 + bolão`;
         elemento.classList.add("ativo");
     } else {
         elemento.textContent = "";
@@ -143,7 +143,7 @@ function atualizarContadorBolaOito(elementoId, quantidade) {
     const elemento = document.getElementById(elementoId);
 
     if (quantidade > 0) {
-        elemento.textContent = `💀 ${quantidade} x bola 8 antes do fim`;
+        elemento.textContent = `🎱 ${quantidade} x bola 8 antes do fim`;
         elemento.classList.add("ativo");
     } else {
         elemento.textContent = "";
@@ -223,7 +223,7 @@ function gerarConteudoExportacao() {
         const historicoCronologico = [...historico].reverse();
         historicoCronologico.forEach((partida, indice) => {
             linhas.push(
-                `${indice + 1}. [${partida.data}] Vencedor: ${partida.vencedor} | Perdedor: ${partida.perdedor} | Placar após a partida: ${partida.vencedor} ${partida.placarVencedorApos} x ${partida.placarPerdedorApos} ${partida.perdedor}${partida.seteZero ? " | ⭐ VITÓRIA DE 7 x 0" : ""}${partida.bolaOito ? " | 💀 PERDEDOR FEZ A BOLA 8 ANTES DO FIM DA PARTIDA" : ""}${partida.bolaOitoBolao ? " | 🎱 PERDEDOR FEZ A BOLA 8 + BOLÃO" : ""}`
+                `${indice + 1}. [${partida.data}] Vencedor: ${partida.vencedor} | Perdedor: ${partida.perdedor} | Placar após a partida: ${partida.vencedor} ${partida.placarVencedorApos} x ${partida.placarPerdedorApos} ${partida.perdedor}${partida.seteZero ? " | ⭐ VITÓRIA DE 7 x 0" : ""}${partida.bolaOito ? " | 🎱 PERDEDOR FEZ A BOLA 8 ANTES DO FIM DA PARTIDA" : ""}${partida.bolaOitoBolao ? " | 💀 PERDEDOR FEZ A BOLA 8 + BOLÃO" : ""}`
             );
         });
     }
@@ -314,7 +314,7 @@ function exportarPlacarExcel() {
                 partida.vencedor,
                 partida.perdedor,
                 `${partida.vencedor} ${partida.placarVencedorApos} x ${partida.placarPerdedorApos} ${partida.perdedor}`,
-                partida.bolaOitoBolao ? "🎱 Perdedor fez a bola 8 + bolão" : partida.bolaOito ? "💀 Perdedor fez a bola 8 antes do fim da partida" : partida.seteZero ? "⭐ Vitória de 7 x 0" : "Normal"
+                partida.bolaOitoBolao ? "💀 Perdedor fez a bola 8 + bolão" : partida.bolaOito ? "🎱 Perdedor fez a bola 8 antes do fim da partida" : partida.seteZero ? "⭐ Vitória de 7 x 0" : "Normal"
             ]);
         });
     }
