@@ -6,7 +6,7 @@
 }
 
 body {
-    background: #166534;
+    background: #86efac;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -80,12 +80,12 @@ h2 {
 
 button {
     margin-top: 15px;
-    padding: 12px 20px;
+    padding: 16px 20px;
     border: none;
     border-radius: 10px;
     background: #22c55e;
     color: white;
-    font-size: 16px;
+    font-size: 22px;
     cursor: pointer;
     transition: 0.3s;
 }
@@ -313,6 +313,10 @@ button:hover {
 }
 
 @media (max-width: 700px) {
+    button {
+        font-size: 20px;
+    }
+
     h1 {
         font-size: 36px;
     }
